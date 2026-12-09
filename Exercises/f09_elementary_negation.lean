@@ -60,7 +60,9 @@ Exercise "9.01 From contradictory assumptions, we can prove any statement."
   Assume: (hx : x < 0) (hx' : x > 0)
   Conclusion: P
 Proof:
-  sorry
+  Let's prove it's contradictory
+  Since x < 0 and x > 0 we get H : 0 > 0
+  Since 0 > 0 we conclude that False
 QED
 
 /-
@@ -78,7 +80,8 @@ Exercise "9.02 If some inteer is even and odd then 0 = 1."
   Assume: (h_pair : n is even) (h_impair : n is odd)
   Conclusion: 0 = 1
 Proof:
-  sorry
+  Let's prove it's contradictory
+  Since n is even and n is odd we conclude that False
 QED
 
 /-
@@ -112,7 +115,13 @@ Exercise "9.03 Proving a negation"
   Assume: (hyp : x^4 + 2*x^2 + x - 2 = 0)
   Conclusion: x ≠ 1
 Proof:
-  sorry
+  Assume hyp' : x = 1
+  Let's prove that False
+  It suffices to prove that 0 = 2
+  Calc
+    0 = x^4 + 2*x^2 + x - 2 by hypothesis
+    _ = 1^4 + 2*1^2 + 1 - 2 since x = 1
+    _ = 2                 by computation
 QED
 
 /-
@@ -154,7 +163,16 @@ Exercise "9.04 Irrationality of √2"
   Assume: (hq : q ≠ 0)
   Conclusion: p^2 ≠ 2*q^2
 Proof:
-  sorry
+  Assume hyp: p^2 = 2*q^2
+  Let's prove that False
+  Since q ≠ 0 we get H1 : q^2 ≠ 0
+  Since q^2 ≠ 0 we get H : v₂ (q^2) is even
+  Since p^2 = 2*q^2 we get H2 : v₂ (p^2) = v₂ (2*q^2)
+  Since q^2 ≠ 0 we get H3 : v₂ (2*q^2) = v₂ (q^2) + 1
+  Since v₂ (p^2) = v₂ (2*q^2) and v₂ (2*q^2) = v₂ (q^2) + 1 we get H4 : v₂ (p^2) = v₂ (q^2) + 1
+  Since v₂ (q^2) is even we get H5 : v₂ (q^2) + 1 is odd
+  Since v₂ (p^2) = v₂ (q^2) + 1 and v₂ (q^2) + 1 is odd we get H6 : v₂ (p^2) is odd
+  Since v₂ (p^2) is even and v₂ (p^2) is odd we conclude that False
 QED
 
 /-
@@ -212,7 +230,8 @@ Exercise "9.05 If a statement `P` is true then it’s not false."
   Assume: (h : P)
   Conclusion: ¬ (¬ P)
 Proof:
-  sorry
+  Assume h' : ¬ P
+  Since ¬ P and P we conclude that False
 QED
 
 /-
@@ -226,7 +245,11 @@ Exercise "9.06 If a statement implies its negation then it is false."
   Assume: (h : P ⇒ ¬ P)
   Conclusion: ¬ P
 Proof:
-  sorry
+  We discuss depending on whether P or ¬ P
+  Assume h1: P
+  Since P ⇒ ¬ P and P we conclude that ¬ P
+  Assume h1 : ¬ P
+  We conclude by hypothesis
 QED
 
 /-
@@ -245,7 +268,27 @@ Exercise "9.07 A statement P is false if and only if it is equivalent to False."
   Assume:
   Conclusion: (¬ P) ⇔ (P ⇔ False)
 Proof:
-  sorry
+  We discuss depending on whether ¬ P or P
+  Assume h1 : ¬ P
+  Let's first prove that ¬ P ⇒ (P ⇔ False)
+  Assume h2 : ¬ P
+  Let's first prove that P ⇒ False
+  Assume h3 : P
+  Since P and ¬ P we conclude that False
+  Let's now prove that False ⇒ P
+  Assume h3 : False
+  Since False we conclude that P
+  Let's now prove that (P ⇔ False) ⇒ ¬ P
+  Assume h4 : (P ⇔ False)
+  Since P ⇔ False we get h3 : P ⇒ False
+  Since P ⇒ False we conclude that ¬ P
+  Assume h5 : P
+  Let's first prove that ¬ P ⇒ (P ⇔ False)
+  Assume h6 : ¬ P
+  It suffices to prove that False
+  Since P and ¬ P we conclude that False
+  Let's now prove that (P ⇔ False) ⇒ ¬ P
+  Assume h4 : (P ⇔ False)
+  It suffices to prove that False
+  Since P ⇔ False and P we conclude that False
 QED
-
-

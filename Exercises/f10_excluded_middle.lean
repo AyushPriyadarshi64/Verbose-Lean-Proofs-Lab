@@ -19,7 +19,7 @@ This axiom has many equivalent forms. We start by using it in its original
 form.
 -/
 
-Example "Absolure value of a sum"
+Example "Absolute value of a sum"
   Given: (x y : ℝ)
   Assume:
   Conclusion: |x + y| ≤ |x| + |y|
@@ -50,7 +50,17 @@ Exercise "10.01 Absolute value of a square"
   Assume:
   Conclusion: |x^2| = |x|^2
 Proof:
-  sorry
+  We discuss depending on whether 0 ≤ x or ¬ 0 ≤ x
+  Assume h : 0 ≤ x
+  Calc
+    |x^2| = x^2 since x^2 ≥ 0
+    _     = (|x|)^2 since |x| = x
+  Assume h : ¬ 0 ≤ x
+  Since ¬ 0 ≤ x we get h' : x < 0
+  Calc
+    |x^2| = x^2 since x^2 ≥ 0
+    _     = (-x)^2 by computation
+    _     = (|x|)^2 since |x| = -x
 QED
 
 /-
@@ -134,7 +144,12 @@ Exercise "10.02 Numbers that are smaller than every positive number."
   Assume: (h : ∀ ε > 0, x ≤ ε)
   Conclusion:  x ≤ 0
 Proof:
-  sorry
+  Assume for contradiction H : x > 0
+  Since x > 0 we get hε : x / 2 > 0
+  Since ∀ ε > 0, x ≤ ε and x / 2 > 0 we get hxε : x ≤ x / 2
+  It suffices to prove that False
+  Since x/2 > 0 we get hxε' : x / 2 < x
+  Since x ≤ x / 2 and x / 2 < x we conclude that False
 QED
 
 /-
@@ -166,7 +181,10 @@ Exercise "10.03 Concrete contraposition"
   Assume: (hf : f is injective)
   Conclusion: ∀ x y, x ≠ y ⇒ f x ≠ f y
 Proof:
-  sorry
+  Fix x y : ℝ
+  Let's prove the contrapositive: f x = f y ⇒ x = y
+  Since f is injective we get hinj: f x = f y ⇒ x = y
+  We conclude by hypothesis
 QED
 
 /-
@@ -180,7 +198,10 @@ Exercise "10.04 The contraposition principle from the proof by contradiction pri
   Assume: (h : (¬ Q) ⇒ ¬ P)
   Conclusion: P ⇒ Q
 Proof:
-  sorry
+  Assume hP : P
+  Assume for contradiction hnQ : ¬ Q
+  Since ¬ Q ⇒ ¬ P and ¬ Q we get h' : ¬ P
+  Since P and ¬ P we conclude that False
 QED
 
 
@@ -196,7 +217,25 @@ Exercise "10.05 parity and squaring"
   Assume:
   Conclusion: n^2 is even ⇔ n is even
 Proof:
-  sorry
+  Let's first prove that n is even ⇒ n^2 is even
+  Assume h : n is even
+  Since n is even we get k such that hk : n = 2 * k
+  Let's prove that ∃ m, n^2 = 2 * m
+  Let's prove that (2 * k^2) works
+  Calc
+    n^2 = (2 * k)^2 since n = 2 * k
+    _   = 4 * k^2 by computation
+    _   = 2 * (2 * k^2) by computation
+  Let's now prove that n^2 is even ⇒ n is even
+  Let's prove the contrapositive: n is odd ⇒ n^2 is odd
+  Assume h : n is odd
+  Since n is odd we get k such that hk : n = 2 * k + 1
+  Let's prove that ∃ m, n^2 = 2 * m + 1
+  Let's prove that (2 * k^2 + 2 * k) works
+  Calc
+    n^2 = (2 * k + 1)^2 since n = 2 * k + 1
+    _   = 4 * k^2 + 4 * k + 1 by computation
+    _   = 2 * (2 * k^2 + 2 * k) + 1 by computation
 QED
 
 
@@ -212,7 +251,16 @@ Exercise "10.06 Negation of an existential statement"
   Assume:
   Conclusion: ¬ (∃ k, n = 2*k) ⇔ ∀ k, n ≠ 2*k
 Proof:
-  sorry
+  Let's first prove that ¬ (∃ k, n = 2*k) ⇒ ∀ k, n ≠ 2*k
+  Assume h : ¬ (∃ k, n = 2*k)
+  Since ¬ (∃ k, n = 2*k) we get h1 : ∀ k, ¬ (n = 2*k)
+  Since ∀ k, ¬ (n = 2*k) we conclude that ∀ k, n ≠ 2*k
+  Let's now prove that (∀ (k : ℤ), n ≠ 2 * k) ⇒ ¬ ∃ k, n = 2 * k
+  Assume h2 : ∀ k, n ≠ 2*k
+  Assume for contradiction h3 : ∃ k, n = 2*k
+  Since ∃ k, n = 2*k we get k₀ such that hk₀ : n = 2*k₀
+  Since ∀ k, n ≠ 2*k we get h4 : n ≠ 2*k₀
+  Since n = 2*k₀ and n ≠ 2*k₀ we conclude that False
 QED
 
 /-
@@ -245,7 +293,11 @@ Exercise "10.07 The identity function, x ↦ x, has no upper bound."
   Assume:
   Conclusion: ¬ ∃ M : ℝ, ∀ x, x ≤ M
 Proof:
-  sorry
+  Let's prove that ¬ ∃ M : ℝ, ∀ x, x ≤ M
+  It suffices to prove that ∀ M : ℝ, ∃ x : ℝ, x > M
+  Fix M : ℝ
+  Let's prove that M + 1 works
+  We compute
 QED
 
 /-
@@ -280,7 +332,19 @@ Exercise "10.08 The drinker paradox"
   Assume:
   Conclusion: ∃ p : Bar, (drinks p ⇒ ∀ q : Bar, drinks q)
 Proof:
-  sorry
+  We discuss depending on whether ∀ q : Bar, drinks q or ¬ ∀ q : Bar, drinks q
+  Assume h : ∀ q : Bar, drinks q
+  Let's prove that ∃ p : Bar, (drinks p ⇒ ∀ q : Bar, drinks q)
+  Let's prove that x works
+  Since ∀ q : Bar, drinks q we get h' : drinks x ⇒ ∀ q : Bar, drinks q
+  We conclude by hypothesis
+  Assume h : ¬ ∀ q : Bar, drinks q
+  Since ¬ ∀ q : Bar, drinks q we get hx: ∃ x : Bar, ¬ drinks x
+  Since ∃ x : Bar, ¬ drinks x we get p₀ such that hp₀ : ¬ drinks p₀
+  Let's prove that p₀ works
+  Assume h'' : drinks p₀
+  It suffices to prove that False
+  Since drinks p₀ and ¬ drinks p₀ we conclude that False
 QED
 
 /-
@@ -297,7 +361,16 @@ Exercise "10.09 Numbers smaller than every positive number."
   Assume:
   Conclusion: (∀ ε > 0, x ≤ ε) ⇒ x ≤ 0
 Proof:
-  sorry
+  Let's prove the contrapositive: ¬ (x ≤ 0) ⇒ ¬ (∀ ε > 0, x ≤ ε)
+  Assume h : ¬ (x ≤ 0)
+  Since ¬ (x ≤ 0) we get h' : x > 0
+  It suffices to prove that ∃ ε > 0, x > ε
+  Let's prove that x / 2 works
+  Since x / 2 > 0 we get h'' : x > x / 2
+  Let's first prove that x / 2 > 0
+  Since x > 0 we conclude that x / 2 > 0
+  Let's now prove that x > x / 2
+  We conclude by hypothesis
 QED
 
 /-
@@ -309,10 +382,45 @@ So, to having the hypothesis `hxy : x ≤ y`, the command
 split into two branches, one assuming x = y and the other x < y.
 -/
 
-Exercise "10.10 Characterization of increasing functions"
+Exercise "10.10 Characterization of strictly increasing functions"
   Given: (f : ℝ → ℝ)
   Assume:
   Conclusion: (∀ x y, x < y ⇒ f x < f y) ⇔ (∀ x y, (x ≤ y ⇔ f x ≤ f y))
 Proof:
-  sorry
+  Let's first prove that (∀ x y, x < y ⇒ f x < f y) ⇒ (∀ x y, (x ≤ y ⇔ f x ≤ f y))
+  Assume h : ∀ x y, x < y ⇒ f x < f y
+  Fix x y : ℝ
+  Let's first prove that x ≤ y ⇒ f x ≤ f y
+  Assume hxy : x ≤ y
+  We discuss depending on whether x = y or x < y
+  Assume heq : x = y
+  Since x = y we get hf : f x = f y
+  Since f x = f y we conclude that f x ≤ f y
+  Assume hlt : x < y
+  Since x < y and ∀ x y, x < y ⇒ f x < f y we get hf : f x < f y
+  Since f x < f y we conclude that f x ≤ f y
+  Let's now prove that f x ≤ f y ⇒ x ≤ y
+  Let's prove the contrapositive: ¬ (x ≤ y) ⇒ ¬ (f x ≤ f y)
+  Assume hxy : ¬ (x ≤ y)
+  Since ¬ (x ≤ y) we get h' : x > y
+  Since x > y and ∀ x y, x < y ⇒ f x < f y we get hf : f y < f x
+  Since f y < f x we conclude that ¬ (f x ≤ f y)
+  Let's now prove that (∀ x y, (x ≤ y ⇔ f x ≤ f y)) ⇒ (∀ x y, x < y ⇒ f x < f y)
+  Assume h : ∀ x y, (x ≤ y ⇔ f x ≤ f y)
+  Fix x y : ℝ
+  Assume hxy : x < y
+  Since x < y we get h' : x ≤ y
+  Since x < y we get hneq : x ≠ y
+  Since x ≤ y and x ≤ y ⇔ f x ≤ f y we get hf : f x ≤ f y
+  We discuss depending on whether f x = f y or f x < f y
+  Assume heq : f x = f y
+  Since f x = f y we get h'' : f x ≤ f y
+  Since f x ≤ f y and  x ≤ y ⇔ f x ≤ f y we get h''' : x ≤ y
+  Since f x = f y we get h'''' : f y ≤ f x
+  Since f y ≤ f x and  y ≤ x ⇔ f y ≤ f x we get h''''' : y ≤ x
+  It suffices to prove that False
+  Since x ≤ y and y ≤ x we get h'''''': x = y
+  Since x = y and x ≠ y we conclude that False
+  Assume hlt : f x < f y
+  We conclude by hypothesis
 QED

@@ -1,167 +1,274 @@
-import ProofsWithLean.Lib
-setup_env
+  import ProofsWithLean.Lib
+  setup_env
 
-/-
-# File 7: Convergent sequences.
--/
+  /-
+  # File 7: Convergent sequences.
+  -/
 
-/-
-A sequence u is a function of ℕ in ℝ, so Lean writes `u : ℕ → ℝ`.
+  /-
+  A sequence u is a function of ℕ in ℝ, so Lean writes `u : ℕ → ℝ`.
 
-`u tends to l` means `∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| ≤ ε`
+  `u tends to l` means `∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| ≤ ε`
 
-Bear in mind that `∀ ε > 0, …` is short for `∀ ε, ε > 0 ⇒ …`.
+  Bear in mind that `∀ ε > 0, …` is short for `∀ ε, ε > 0 ⇒ …`.
 
-To prove a statement that begins like this, the command `Fix` allows you
-to use the abbreviation
-`Fix ε > 0`
-in place of the sequence of commands
-`Fix ε : ℝ`
-`Assume ε_pos : ε > 0`.
+  To prove a statement that begins like this, the command `Fix` allows you
+  to use the abbreviation
+  `Fix ε > 0`
+  in place of the sequence of commands
+  `Fix ε : ℝ`
+  `Assume ε_pos : ε > 0`.
 
-To use a statement that begins this way, we need to give the command `Since` the
-statement and the fact that the number to which we want to specialize the
-statement is strictly positive.
+  To use a statement that begins this way, we need to give the command `Since` the
+  statement and the fact that the number to which we want to specialize the
+  statement is strictly positive.
 
-Let's look at an artificial example first.
--/
+  Let's look at an artificial example first.
+  -/
 
-Example "Statements starting with ∀ ε > 0"
-  Given: (u : ℕ → ℝ)
-  Assume: (hu : ∀ δ > 0, ∃ n, u n < δ)
-  Conclusion:  ∀ ε > 0, ∃ n, u n < ε/2
-Proof:
-  Fix ε > 0
-  Since ∀ δ > 0, ∃ n, u n < δ and ε/2 > 0 we conclude that ∃ n, u n < ε/2
-QED
+  Example "Statements starting with ∀ ε > 0"
+    Given: (u : ℕ → ℝ)
+    Assume: (hu : ∀ δ > 0, ∃ n, u n < δ)
+    Conclusion:  ∀ ε > 0, ∃ n, u n < ε/2
+  Proof:
+    Fix ε > 0
+    Since ∀ δ > 0, ∃ n, u n < δ and ε/2 > 0 we conclude that ∃ n, u n < ε/2
+  QED
 
-/-
-In the example above, note that the use of the letter `δ` in the hypothesis and
-`ε` in the conclusion makes things clearer, because we can say that we have
-“specialized the hypothesis to `δ = ε/2`”. But `ε` and `δ` are bound
-variables so we can name both `ε` without changing anything.
+  /-
+  In the example above, note that the use of the letter `δ` in the hypothesis and
+  `ε` in the conclusion makes things clearer, because we can say that we have
+  “specialized the hypothesis to `δ = ε/2`”. But `ε` and `δ` are bound
+  variables so we can name both `ε` without changing anything.
 
-Now let's look at an example that uses the limit definition.
--/
+  Now let's look at an example that uses the limit definition.
+  -/
 
-Example "An example to get started."
-  Given: (u v : ℕ → ℝ) (l : ℝ)
-  Assume: (hu : u tends to l) (hv : ∀ n, v n = u n - l)
-  Conclusion: v tends to 0
-Proof:
-  Fix ε > 0
-  Since u tends to l and ε > 0 we get N₁ such that hN₁ : ∀ n ≥ N₁, |u n - l| ≤ ε
-  Let's prove that N₁ works
-  Fix N ≥ N₁
-  Since ∀ n ≥ N₁, |u n - l| ≤ ε and N ≥ N₁ we get hN₁' : |u N - l| ≤ ε
-  Calc
-    |v N - 0| = |u N - l - 0| since ∀ n, v n = u n - l
-    _         = |u N - l|     by computation
-    _         ≤ ε             by hypothesis
-QED
+  Example "An example to get started."
+    Given: (u v : ℕ → ℝ) (l : ℝ)
+    Assume: (hu : u tends to l) (hv : ∀ n, v n = u n - l)
+    Conclusion: v tends to 0
+  Proof:
+    Fix ε > 0
+    Since u tends to l and ε > 0 we get N₁ such that hN₁ : ∀ n ≥ N₁, |u n - l| ≤ ε
+    Let's prove that N₁ works
+    Fix N ≥ N₁
+    Since ∀ n ≥ N₁, |u n - l| ≤ ε and N ≥ N₁ we get hN₁' : |u N - l| ≤ ε
+    Calc
+      |v N - 0| = |u N - l - 0| since ∀ n, v n = u n - l
+      _         = |u N - l|     by computation
+      _         ≤ ε             by hypothesis
+  QED
 
-Exercise "07.1 If u is constant with value l, then u tends to l"
-  Given: (u : ℕ → ℝ) (l : ℝ)
-  Assume:
-  Conclusion: (∀ n, u n = l) ⇒ u tends to l
-Proof:
-  sorry
-QED
+  Exercise "07.1 If u is constant with value l, then u tends to l"
+    Given: (u : ℕ → ℝ) (l : ℝ)
+    Assume:
+    Conclusion: (∀ n, u n = l) ⇒ u tends to l
+  Proof:
+    Assume hc: (∀ n, u n = l)
+    Let's prove that u tends to l
+    Fix ε > 0
+    Let's prove that 1 works
+    Fix N ≥ 1
+    Since (∀ n, u n = l) we get hN : u N = l
+    Calc
+      |u N - l| = |l - l| since u N = l
+      _ = 0 by computation
+      _ ≤ ε since ε > 0
+  QED
 
-/-
-Concerning absolute values, the database of results usable without explicitly
-mentioning them includes
+  /-
+  Concerning absolute values, the database of results usable without explicitly
+  mentioning them includes
 
-`∀ x y, |x + y| ≤ |x| + |y|`
+  `∀ x y, |x + y| ≤ |x| + |y|`
 
-`∀ x y z, |x - y| ≤ |x - z| + |z - y|`
+  `∀ x y z, |x - y| ≤ |x - z| + |z - y|`
 
-`∀ x y, |x - y| = |y - x|`
+  `∀ x y, |x - y| = |y - x|`
 
-These three results are used by the `We compute` command (or `by computation` in `Calc`).
+  These three results are used by the `We compute` command (or `by computation` in `Calc`).
 
-The commands `Since …` and `It suffices to prove that …` know that
-`∀ x y, |x| ≤ y ⇔ -y ≤ x and x ≤ y`
+  The commands `Since …` and `It suffices to prove that …` know that
+  `∀ x y, |x| ≤ y ⇔ -y ≤ x and x ≤ y`
 
-It is advisable to note these lemmas on a sheet of paper as they can be useful
-in every exercise.
--/
+  It is advisable to note these lemmas on a sheet of paper as they can be useful
+  in every exercise.
+  -/
 
-Exercise "07.2 If u tends to some strictly positive l, then u n ≥ l/2 for large enough n."
-  Given: (u : ℕ → ℝ) (l : ℝ)
-  Assume: (hl : l > 0)
-  Conclusion: (u tends to l) ⇒ ∃ N, ∀ n ≥ N, u n ≥ l/2
-Proof:
-  sorry
-QED
+  Exercise "07.2 If u tends to some strictly positive l, then u n ≥ l/2 for large enough n."
+    Given: (u : ℕ → ℝ) (l : ℝ)
+    Assume: (hl : l > 0)
+    Conclusion: (u tends to l) ⇒ ∃ N, ∀ n ≥ N, u n ≥ l/2
+  Proof:
+    Assume hul: (u tends to l)
+    Let's prove that ∃ N, ∀ n ≥ N, u n ≥ l/2
+    Since u tends to l and l/2 > 0 we get N' such that hN' : ∀ n ≥ N', |u n - l| ≤ l/2
+    Let's prove that N' works
+    Fix N ≥ N'
+    Since ∀ n ≥ N', |u n - l| ≤ l/2 and N ≥ N' we get hN'': |u N - l| ≤ l/2
+    It suffices to prove that u N - l ≥ -(l/2)
+    It suffices to prove that |u N - l| ≤ l/2
+    We conclude by hypothesis
+  QED
 
-/-
-The results database also contains results concerning the maximum of two numbers
+  /-
+  The results database also contains results concerning the maximum of two numbers
 
-`∀ p q, p ≤ max p q`
+  `∀ p q, p ≤ max p q`
 
-`∀ p q, q ≤ max p q`
+  `∀ p q, q ≤ max p q`
 
-It is advisable to note these lemmas on a sheet of paper as they may be useful
-in each exercise.
--/
+  It is advisable to note these lemmas on a sheet of paper as they may be useful
+  in each exercise.
+  -/
 
-Exercise "07.3 If u tends to l and v tends to l', then u+v tends to l+l'"
-  Given: (u v : ℕ → ℝ) (l l' : ℝ)
-  Assume: (hu : u tends to l) (hv : v tends to l')
-  Conclusion: (u + v) tends to (l + l')
-Proof:
-  sorry
-QED
+  Exercise "07.3 If u tends to l and v tends to l', then u+v tends to l+l'"
+    Given: (u v : ℕ → ℝ) (l l' : ℝ)
+    Assume: (hu : u tends to l) (hv : v tends to l')
+    Conclusion: (u + v) tends to (l + l')
+  Proof:
+    Fix ε > 0
+    Since ε > 0 we get h1: ε/2 > 0
+    Since u tends to l and ε/2 > 0 we get N₁ such that hn1: ∀ n ≥ N₁, |u n - l| ≤ ε/2
+    Since v tends to l' and ε/2 > 0 we get N₂ such that hn2: ∀ n ≥ N₂, |v n - l'| ≤ ε/2
+    Let's prove that max N₁ N₂ works
+    Fix N ≥ max N₁ N₂
+    Since N ≥ max N₁ N₂ we get hN1: N ≥ N₁
+    Since N ≥ max N₁ N₂ we get hN2: N ≥ N₂
+    Since ∀ n ≥ N₁, |u n - l| ≤ ε/2 and N ≥ N₁ we get huN: |u N - l| ≤ ε/2
+    Since ∀ n ≥ N₂, |v n - l'| ≤ ε/2 and N ≥ N₂ we get hvN: |v N - l'| ≤ ε/2
+    Calc
+      |(u + v) N - (l + l')| = |u N + v N - l - l'| by computation
+      _ = |(u N - l) + (v N - l')| by computation
+      _ ≤ |u N - l| + |v N - l'| by computation
+      _ ≤ ε/2 + |v N - l'| since |u N - l| ≤ ε/2
+      _ ≤ ε/2 + ε/2 since |v N - l'| ≤ ε/2
+      _ = ε by computation
+  QED
 
-Exercise "07.4 The squeeze theorem"
-  Given: (u v w : ℕ → ℝ) (l : ℝ)
-  Assume: (hu : u tends to l) (hw : w tends to l)
-               (h : ∀ n, u n ≤ v n) (h' : ∀ n, v n ≤ w n)
-  Conclusion: v tends to l
-Proof:
-  sorry
-QED
+  Exercise "07.4 The squeeze theorem"
+    Given: (u v w : ℕ → ℝ) (l : ℝ)
+    Assume: (hu : u tends to l) (hw : w tends to l)
+                (h : ∀ n, u n ≤ v n) (h' : ∀ n, v n ≤ w n)
+    Conclusion: v tends to l
+  Proof:
+    Fix ε > 0
+    Since ε > 0 we get h1: ε/2 > 0
+    Since ε > 0 we get hplus: ε ≥ ε/2
+    Since ε > 0 we get hminus: -ε/2 ≥ -ε
+    Since u tends to l and ε/2 > 0 we get N₁ such that hn1: ∀ n ≥ N₁, |u n - l| ≤ ε/2
+    Since w tends to l and ε/2 > 0 we get N₂ such that hn2: ∀ n ≥ N₂, |w n - l| ≤ ε/2
+    Let's prove that max N₁ N₂ works
+    Fix N ≥ max N₁ N₂
+    Since N ≥ max N₁ N₂ we get hN1: N ≥ N₁
+    Since N ≥ max N₁ N₂ we get hN2: N ≥ N₂
+    Since ∀ n ≥ N₁, |u n - l| ≤ ε/2 and N ≥ N₁ we get huN: |u N - l| ≤ ε/2
+    Since ∀ n ≥ N₂, |w n - l| ≤ ε/2 and N ≥ N₂ we get hwN: |w N - l| ≤ ε/2
+    It suffices to prove that |v N - l| ≤ ε
+    It suffices to prove that v N - l ≥ -ε and v N - l ≤ ε
+    Since |u N - l| ≤ ε/2 we get hlow: u N - l ≥ -(ε/2)
+    Since |w N - l| ≤ ε/2 we get hup: w N - l ≤ ε/2
+    Since ∀ n, u n ≤ v n we get hulow: u N ≤ v N
+    Since ∀ n, v n ≤ w n we get hupw: v N ≤ w N
+    Calc
+      v N - l ≥ u N - l since u N ≤ v N
+      _ ≥ -(ε/2) since u N - l ≥ -(ε/2)
+      _ ≥ -ε since -(ε/2) ≥ -ε
+    Calc
+      v N - l ≤ w N - l since v N ≤ w N
+      _ ≤ ε/2 since w N - l ≤ ε/2
+      _ ≤ ε since ε/2 ≤ ε
+  QED
 
-Exercise "07.5 The last inequality in the definition of limits can be replaced
-          by a strict one."
-  Given: (u : ℕ → ℝ) (l : ℝ)
-  Assume:
-  Conclusion: (u tends to l) ⇔ ∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε
-Proof:
-  sorry
-QED
+  Exercise "07.5 The last inequality in the definition of limits can be replaced
+            by a strict one."
+    Given: (u : ℕ → ℝ) (l : ℝ)
+    Assume:
+    Conclusion: (u tends to l) ⇔ ∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε
+  Proof:
+    Let's first prove that (u tends to l) ⇒ ∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε
+    Assume hul: (u tends to l)
+    Fix ε > 0
+    Since ε > 0 we get hminus: ε/2 > 0
+    Since u tends to l and ε/2 > 0 we get N such that hN: ∀ n ≥ N, |u n - l| ≤ ε/2
+    Let's prove that N works
+    Fix n ≥ N
+    Since ∀ n ≥ N, |u n - l| ≤ ε/2 and n ≥ N we get huN: |u n - l| ≤ ε/2
+    Calc
+      |u n - l| ≤ ε/2 since |u n - l| ≤ ε/2
+      _ < ε since ε/2 < ε
+    Let's now prove that (∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε) ⇒ (u tends to l)
+    Assume hul': (∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε)
+    Fix ε > 0
+    Since ε > 0 we get hplus: ε/2 > 0
+    Since ∀ ε > 0, ∃ N, ∀ n ≥ N,
+    |u n - l| < ε and ε/2 > 0 we get N such that hN: ∀ n ≥ N, |u n - l| < ε/2
+    Let's prove that N works
+    Fix n ≥ N
+    Since ∀ n ≥ N, |u n - l| < ε/2 and n ≥ N we get huN: |u n - l| < ε/2
+    Calc
+      |u n - l| < ε/2 since |u n - l| < ε/2
+      _ ≤ ε since ε/2 ≤ ε
+  QED
 
-/-
-In the following exercise we can use that the command
-`It suffices to prove that`
-knows the lemma
-`∀ x y : ℝ, (∀ ε > 0, |x - y| ≤ ε) ⇒ x = y`
+  /-
+  In the following exercise we can use that the command
+  `It suffices to prove that`
+  knows the lemma
+  `∀ x y : ℝ, (∀ ε > 0, |x - y| ≤ ε) ⇒ x = y`
 
-and the command `Since` knows the lemmas
-`∀ a b, max a b ≥ a`
-and
-`∀ a b, max a b ≥ b`
--/
+  and the command `Since` knows the lemmas
+  `∀ a b, max a b ≥ a`
+  and
+  `∀ a b, max a b ≥ b`
+  -/
 
 
-Exercise "07.6 A sequence u admits at most one limit."
-  Given: (u : ℕ → ℝ) (l l' : ℝ)
-  Assume: (hl : u tends to l) (hl' : u tends to l')
-  Conclusion: l = l'
-Proof:
-  sorry
-QED
+  Exercise "07.6 A sequence u admits at most one limit."
+    Given: (u : ℕ → ℝ) (l l' : ℝ)
+    Assume: (hl : u tends to l) (hl' : u tends to l')
+    Conclusion: l = l'
+  Proof:
+    It suffices to prove that ∀ ε > 0, |l - l'| ≤ ε
+    Fix ε > 0
+    Since ε > 0 we get hhalf: ε/2 > 0
+    Since u tends to l and ε/2 > 0 we get N₁ such that hN1: ∀ n ≥ N₁, |u n - l| ≤ ε/2
+    Since u tends to l' and ε/2 > 0 we get N₂ such that hN2: ∀ n ≥ N₂, |u n - l'| ≤ ε/2
+    Since max N₁ N₂ ≥ N₁ and ∀ n ≥ N₁, |u n - l| ≤ ε/2 we get hN1': |u (max N₁ N₂) - l| ≤ ε/2
+    Since max N₁ N₂ ≥ N₂ and ∀ n ≥ N₂, |u n - l'| ≤ ε/2 we get hN2': |u (max N₁ N₂) - l'| ≤ ε/2
+    Calc
+      |l - l'| = |l - u (max N₁ N₂) + u (max N₁ N₂) - l'| by computation
+      _ ≤ |l - u (max N₁ N₂)| + |u (max N₁ N₂) - l'| by computation
+      _ ≤ |l - u (max N₁ N₂)| + ε/2 since |u (max N₁ N₂) - l'| ≤ ε/2
+      _ ≤ |u (max N₁ N₂) - l| + ε/2 since |l - u (max N₁ N₂)| = |u (max N₁ N₂) - l|
+      _ ≤ ε/2 + ε/2 since |u (max N₁ N₂) - l| ≤ ε/2
+      _ = ε by computation
+  QED
 
-/-
-`M is supremum of u` means
-  (∀ n, u n ≤ M) ∧ (∀ ε > 0, ∃ n₀, u n₀ ≥ M - ε)
--/
-Exercise "07.7 Every non-decreasing sequence having a supremum tends to this supremum."
-  Given: (u : ℕ → ℝ) (M : ℝ)
-  Assume: (h : M is supremum of u) (h' : u is non-decreasing)
-  Conclusion: u tends to M
-Proof:
-  sorry
-QED
+  /-
+  `M is the supremum of u` means
+    (∀ n, u n ≤ M) ∧ ∀ ε > 0, ∃ n₀, u n₀ ≥ M - ε
+  -/
 
+  Exercise "07.7 Every non-decreasing sequence having a supremum tends to this supremum."
+    Given: (u : ℕ → ℝ) (M : ℝ)
+    Assume: (h : M is the supremum of u) (h' : u is non-decreasing)
+    Conclusion: u tends to M
+  Proof:
+    Since M is the supremum of u we get h1: (∀ n, u n ≤ M) ∧ (∀ ε > 0, ∃ n₀, u n₀ ≥ M - ε)
+    Since (∀ (n : ℕ), u n ≤ M) ∧ (∀ ε > 0, ∃ n₀, u n₀ ≥ M - ε) we get h2: (∀ ε > 0, ∃ n₀, u n₀ ≥ M - ε)
+    Fix ε > 0
+    Since ∀ ε > 0, ∃ n₀, u n₀ ≥ M - ε and ε > 0 we get n₀ such that hu: u n₀ ≥ M - ε
+    Let's prove that n₀ works
+    Fix n ≥ n₀
+    Since u is non-decreasing and n₀ ≤ n we get huN: u n₀ ≤ u n
+    Since u n₀ ≥ M - ε and u n₀ ≤ u n we get huN': M - ε ≤ u n
+    Since ∀ n, u n ≤ M we get huN'': u n ≤ M
+    Since ε > 0 we get hplus: M ≤ M + ε
+    Since u n ≤ M and M ≤ M + ε we get huN''': u n ≤ M + ε
+    Since M - ε ≤ u n we get hlow: u n - M ≥ -ε
+    Since u n ≤ M + ε we get hup: u n - M ≤ ε
+    Calc
+      |u n - M| ≤ ε since u n - M ≤ ε and u n - M ≥ -ε
+  QED

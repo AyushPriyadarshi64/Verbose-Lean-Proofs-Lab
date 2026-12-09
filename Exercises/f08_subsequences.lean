@@ -65,7 +65,24 @@ Exercise-lemma extraction_superieur
   Assume: (h : φ is an extraction)
   Conclusion: ∀ N N', ∃ n ≥ N', φ n ≥ N
 Proof:
-  sorry
+  Fix N N'
+  We discuss depending on whether N' ≥ N or N' ≤ N
+  Assume hge: N' ≥ N
+  Let's prove that ∃ n ≥ N', φ n ≥ N
+  Let's prove that N' works
+  Since φ is an extraction we get hN': N' ≤ φ N'
+  Let's first prove that N' ≥ N'
+  We compute
+  Let's now prove that φ N' ≥ N
+  Since N' ≥ N and N' ≤ φ N' we conclude that φ N' ≥ N
+  Assume hlt: N' ≤ N
+  Let's prove that ∃ n ≥ N', φ n ≥ N
+  Let's prove that N works
+  Let's first prove that N ≥ N'
+  We conclude by hypothesis
+  Let's now prove that φ N ≥ N
+  Since φ is an extraction we get hN: N ≤ φ N
+  We conclude by hypothesis
 QED
 
 /-
@@ -78,14 +95,37 @@ extracted from `u` that tends to `a`:
 `a is a cluster point of u : ∃ φ, φ is an extraction ∧ (u ∘ φ) tends to a'
 -/
 
-Exercise-lemma valeur_proche_adherence
+Exercise-lemma cluster_pt_values
   "08.2 If `a` is a cluster point of `u` then there are values of
   `u` arbitrarily close to `a` for arbitrarily large indices."
   Given: {u : ℕ → ℝ} {a : ℝ}
   Assume: (hyp : a is a cluster point of u)
   Conclusion: ∀ ε > 0, ∀ N, ∃ n ≥ N, |u n - a| ≤ ε
 Proof:
-  sorry
+  Fix ε > 0
+  Fix N
+  Since a is a cluster point of u we get φ such that hφ: φ is an extraction
+    and hlim: (u ∘ φ) tends to a
+  Since (u ∘ φ) tends to a and ε > 0 we get N' such that hN' : ∀ n ≥ N', |u (φ n) - a| ≤ ε
+  We discuss depending on whether N' ≥ N or N' ≤ N
+  Assume hge: N' ≥ N
+  Since φ is an extraction we get hN'': N' ≤ φ N'
+  Let's prove that ∃ n ≥ N, |u n - a| ≤ ε
+  Let's prove that φ N' works
+  Let's first prove that φ N' ≥ N
+  Since φ N' ≥ N' and N' ≥ N we conclude that φ N' ≥ N
+  Let's now prove that |u (φ N') - a| ≤ ε
+  Since (∀ n ≥ N', |u (φ n) - a| ≤ ε) and N' ≥ N' we get hε: |u (φ N') - a| ≤ ε
+  We conclude by hypothesis
+  Assume hlt: N' ≤ N
+  Since φ is an extraction we get hN: N ≤ φ N
+  Let's prove that ∃ n ≥ N, |u n - a| ≤ ε
+  Let's prove that φ N works
+  Let's first prove that φ N ≥ N
+  We conclude by hypothesis
+  Let's now prove that |u (φ N) - a| ≤ ε
+  Since (∀ n ≥ N', |u (φ n) - a| ≤ ε) and N ≥ N' we get hε: |u (φ N) - a| ≤ ε
+  We conclude by hypothesis
 QED
 
 Exercise-lemma limit_extraction_of_limit
@@ -94,7 +134,14 @@ Exercise-lemma limit_extraction_of_limit
   Assume: (h : u tends to l) (hφ : φ is an extraction)
   Conclusion:  u ∘ φ tends to l
 Proof:
-  sorry
+  Fix ε > 0
+  Since u tends to l and ε > 0 we get N such that hN : ∀ n ≥ N, |u n - l| ≤ ε
+  Let's prove that N works
+  Fix N' ≥ N
+  Since φ is an extraction we get hφN: N ≤ φ N
+  It suffices to prove that |u (φ N') - l| ≤ ε
+  Since ∀ n ≥ N, |u n - l| ≤ ε it suffices to prove that φ N' ≥ N
+  Since N' ≥ N and φ N' ≥ N' we conclude that φ N' ≥ N
 QED
 
 Exercise-lemma cluster_pt_lim
@@ -103,7 +150,10 @@ Exercise-lemma cluster_pt_lim
   Assume: (hl : u tends to l) (ha : a is a cluster point of u)
   Conclusion: a = l
 Proof:
-  sorry
+  Since a is a cluster point of u we get φ such that hφ: φ is an extraction
+    and hlim: (u ∘ φ) tends to a
+  Since u tends to l and φ is an extraction we get hlim': (u ∘ φ) tends to l
+  Since (u ∘ φ) tends to a and (u ∘ φ) tends to l we conclude that a = l
 QED
 
 /-
@@ -119,7 +169,23 @@ Exercise-lemma cauchy_of_tendsto
   Assume:
   Conclusion: (∃ l, u tends to l) → u is Cauchy
 Proof:
-  sorry
+  Assume hul: ∃ l, u tends to l
+  Since ∃ l, u tends to l we get l such that hl: u tends to l
+  Fix ε > 0
+  Since u tends to l and ε/2 > 0 we get N such that hN : ∀ n ≥ N, |u n - l| ≤ ε/2
+  Let's prove that ∃ N, ∀ p ≥ N, ∀ q ≥ N, |u p - u q| ≤ ε
+  Let's prove that N works
+  Fix p ≥ N
+  Fix q ≥ N
+  Since ∀ n ≥ N, |u n - l| ≤ ε/2 and p ≥ N we get hup: |u p - l| ≤ ε/2
+  Since ∀ n ≥ N, |u n - l| ≤ ε/2 and q ≥ N we get huq: |u q - l| ≤ ε/2
+  Calc
+    |u p - u q| = |(u p - l) + (l - u q)| by computation
+    _ ≤ |u p - l| + |l - u q| by computation
+    _ = |u p - l| + |u q - l| by computation
+    _ ≤ ε/2 + |u q - l| since |u p - l| ≤ ε/2
+    _ ≤ ε/2 + ε/2 since |u q - l| ≤ ε/2
+    _ = ε by computation
 QED
 
 /-
@@ -128,12 +194,66 @@ In the following exercise, we can use the statement proven above:
 `a is a cluster point of u ⇒ ∀ ε > 0, ∀ N, ∃ n ≥ N, |u n - a| ≤ ε`
 -/
 
+-- The earlier proof of 08.6 (commented out below) was too long.
+-- Later on discovered a shorter proof which uses 08.2 and solves 08.6 more elegantly.
+
 Exercise "08.6
   If a Cauchy sequence `u` admits a cluster point `l` then it tends to `l`."
   Given: (u : ℕ → ℝ) (l : ℝ)
   Assume: (hu : u is Cauchy) (hl :  l is a cluster point of u)
   Conclusion: u tends to l
 Proof:
-  sorry
+  -- Fix ε > 0
+  -- Since u is Cauchy and ε/2 > 0 we get N such that hN : ∀ p ≥ N, ∀ q ≥ N, |u p - u q| ≤ ε/2
+  -- Since l is a cluster point of u we get φ such that hφ: φ is an extraction
+  --   and hlim: (u ∘ φ) tends to l
+  -- Since (u ∘ φ) tends to l and ε/2 > 0 we get N' such that hN' : ∀ n ≥ N', |u (φ n) - l| ≤ ε/2
+  -- Since φ is an extraction we get hφN: N' ≤ φ N'
+  -- Let's prove that ∃ N₀, ∀ n ≥ N₀, |u n - l| ≤ ε
+  -- We discuss depending on whether N ≤ φ N' or N ≥ φ N'
+  -- Assume hge: N ≤ φ N'
+  -- Let's prove that ∃ N₀, ∀ n ≥ N₀, |u n - l| ≤ ε
+  -- Let's prove that φ N' works
+  -- Fix n ≥ φ N'
+  -- Since N ≤ φ N' and n ≥ φ N' we get hnp: n ≥ N
+  -- Since ∀ p ≥ N, ∀ q ≥ N, |u p - u q| ≤ ε/2 and n ≥ N we get hup: ∀ q ≥ N, |u n - u q| ≤ ε/2
+  -- Since ∀ q ≥ N, |u n - u q| ≤ ε/2 and φ N' ≥ N we get huq: |u n - u (φ N')| ≤ ε/2
+  -- Since ∀ n ≥ N', |u (φ n) - l| ≤ ε/2 and N' ≥ N' we get hε: |u (φ N') - l| ≤ ε/2
+  -- Calc
+  --   |u n - l| = |(u n - u (φ N')) + (u (φ N') - l)| by computation
+  --   _ ≤ |u n - u (φ N')| + |u (φ N') - l| by computation
+  --   _ ≤ ε/2 + |u (φ N') - l| since |u n - u (φ N')| ≤ ε/2
+  --   _ ≤ ε/2 + ε/2 since |u (φ N') - l| ≤ ε/2
+  --   _ = ε by computation
+  -- Assume hlt: N ≥ φ N'
+  -- Let's prove that ∃ N₀, ∀ n ≥ N₀, |u n - l| ≤ ε
+  -- Let's prove that φ N works
+  -- Fix n ≥ φ N
+  -- Since φ is an extraction we get hφN2: N ≤ φ N
+  -- Since n ≥ φ N and N ≤ φ N we get hnp: n ≥ N
+  -- Since ∀ p ≥ N, ∀ q ≥ N, |u p - u q| ≤ ε/2 and n ≥ N we get hup: ∀ q ≥ N, |u n - u q| ≤ ε/2
+  -- Since ∀ q ≥ N, |u n - u q| ≤ ε/2 and φ N ≥ N we get huq: |u n - u (φ N)| ≤ ε/2
+  -- Since ∀ n ≥ N', |u (φ n) - l| ≤ ε/2 and N ≥ N' we get hε: |u (φ N) - l| ≤ ε/2
+  -- Calc
+  --   |u n - l| = |(u n - u (φ N)) + (u (φ N) - l)| by computation
+  --   _ ≤ |u n - u (φ N)| + |u (φ N) - l| by computation
+  --   _ ≤ ε/2 + |u (φ N) - l| since |u n - u (φ N)| ≤ ε/2
+  --   _ ≤ ε/2 + ε/2 since |u (φ N) - l| ≤ ε/2
+  --   _ = ε by computation
+  Since l is a cluster point of u we get h1: ∀ ε > 0, ∀ N, ∃ n ≥ N, |u n - l| ≤ ε
+  Fix ε > 0
+  Since u is Cauchy and ε/2 > 0 we get N₀ such that hN : ∀ p ≥ N₀, ∀ q ≥ N₀, |u p - u q| ≤ ε/2
+  Since (∀ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, |u n - l| ≤ ε) and ε/2 > 0 we get h2: ∀ (N : ℕ), ∃ n ≥ N, |u n - l| ≤ ε/2
+  Since (∀ (N : ℕ), ∃ n ≥ N, |u n - l| ≤ ε/2) we get n₀ such that hn: n₀ ≥ N₀ and hε: |u n₀ - l| ≤ ε/2
+  Let's prove that N₀ works
+  Fix N' ≥ N₀
+  Since (∀ p ≥ N₀, ∀ q ≥ N₀, |u p - u q| ≤ ε / 2) and n₀ ≥ N₀ we get hup: ∀ q ≥ N₀, |u n₀ - u q| ≤ ε/2
+  Since ∀ q ≥ N₀, |u n₀ - u q| ≤ ε/2 and N' ≥ N₀ we get huq: |u n₀ - u N'| ≤ ε/2
+  Calc
+    |u N' - l| = |(u N' - u n₀) + (u n₀ - l)| by computation
+    _ ≤ |u N' - u n₀| + |u n₀ - l| by computation
+    _ = |u n₀ - u N'| + |u n₀ - l| by computation
+    _ ≤ ε/2 + |u n₀ - l| since |u n₀ - u N'| ≤ ε/2
+    _ ≤ ε/2 + ε/2 since |u n₀ - l| ≤ ε/2
+    _ = ε by computation
 QED
-

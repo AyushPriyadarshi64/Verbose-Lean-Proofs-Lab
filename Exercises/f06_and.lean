@@ -37,7 +37,11 @@ Exercise "06.1 Proving a conjunction."
   Assume: (ha : a > 0)
   Conclusion: 2*a > 0 ∧ (a^2)^2 > 0
 Proof:
-  sorry
+  Let's first prove that 2*a > 0
+  Since a > 0 we conclude that 2*a > 0
+  Let's now prove that (a^2)^2 > 0
+  Since a > 0 we get ha1: (a^2) > 0
+  Since (a^2) > 0 we conclude that (a^2)^2 > 0
 QED
 
 /-
@@ -108,7 +112,8 @@ Exercise "06.2 Using a conjunction"
   Assume: (hab : a ≤ b ∧ b ≤ 1)
   Conclusion: a ≤ 1
 Proof:
-  sorry
+  Since a ≤ b ∧ b ≤ 1 we get ha: a ≤ b and hb: b ≤ 1
+  Since a ≤ b and b ≤ 1 we conclude that a ≤ 1
 QED
 
 Exercise "06.3 Using a conjunction"
@@ -116,7 +121,11 @@ Exercise "06.3 Using a conjunction"
   Assume: (hab : 0 ≤ b ∧ a ≤ 1)
   Conclusion: a*b ≤ b
 Proof:
-  sorry
+  Since  0 ≤ b ∧ a ≤ 1 we get hb: 0 ≤ b and ha: a ≤ 1
+  Let's prove that a*b ≤ b
+  Calc
+    a*b ≤ 1*b since 0 ≤ b and a ≤ 1
+    _ = b by computation
 QED
 
 /-
@@ -161,14 +170,15 @@ Exercise "06.4 Using a lemma from the database whose conclusion is a
   Assume: (hx : x ≥ max a b) (ha : a ≥ 1)
   Conclusion: x ≥ 1
 Proof:
-  sorry
+  Since x ≥ max a b we get hxa: x ≥ a and hxb: x ≥ b
+  Since x ≥ a and a ≥ 1 we conclude that x ≥ 1
 QED
 
 /-
 The next exercise requires more thought. It involves the notion of gcd of two
 natural numbers and divisibility. Remember that the divisibility bar is not the
 bar above the Enter on a qwerty keyboard, but a unicode symbol that can be
-obtained by `,dvd`.
+obtained by `\dvd`.
 
 The `We compute` command (and its cousin the `by computation` justification in
 `Calc`) know that
@@ -194,7 +204,13 @@ Exercise "06.5 Divisibility and gcd"
   Assume:
   Conclusion: a ∣ b ⇔ gcd a b = a
 Proof:
-  sorry
+  Let's first prove that a ∣ b ⇒ gcd a b = a
+  Assume hab: a ∣ b
+  Since a ∣ b and a ∣ a we get h1: a ∣ gcd a b
+  Since a ∣ gcd a b and gcd a b ∣ a we conclude that gcd a b = a
+  Let's now prove that gcd a b = a ⇒ a ∣ b
+  Assume hgcd: gcd a b = a
+  Since gcd a b = a and gcd a b ∣ b we conclude that a ∣ b
 QED
 
 /-
@@ -212,6 +228,15 @@ Exercise "06.6 A characterization of the identity function"
   Assume: (h : f is non-decreasing) (h' : ∀ x, f (f x) = x)
   Conclusion: ∀ x, f x = x
 Proof:
-  sorry
+  Fix x₀ : ℝ
+  Let's prove that f x₀ = x₀
+  We discuss depending on whether f x₀ ≤ x₀ or x₀ ≤ f x₀
+  Assume hle: f x₀ ≤ x₀
+  Since f is non-decreasing and f x₀ ≤ x₀ we get hf: f (f x₀) ≤ f x₀
+  Since f (f x₀) = x₀ and f (f x₀) ≤ f x₀ we get hff: x₀ ≤ f x₀
+  Since f x₀ ≤ x₀ and x₀ ≤ f x₀ we conclude that f x₀ = x₀
+  Assume hleq: x₀ ≤ f x₀
+  Since f is non-decreasing and x₀ ≤ f x₀ we get hf: f x₀ ≤ f (f x₀)
+  Since f (f x₀) = x₀ and f x₀ ≤ f (f x₀) we get hff: f x₀ ≤ x₀
+  Since x₀ ≤ f x₀ and f x₀ ≤ x₀ we conclude that f x₀ = x₀
 QED
-

@@ -34,7 +34,8 @@ Exercise "05.1 Proving a disjunction"
   Assume:
   Conclusion: 1 + 1 = 2 ∨ 1 + 3 = 17
 Proof:
-  sorry
+  Let's prove that 1 + 1 = 2
+  We compute
 QED
 
 /-
@@ -70,7 +71,15 @@ Exercise "05.2 Proof by cases"
   Assume: (h : a = 2 ∨ a = -3)
   Conclusion: a^2 + a = 6
 Proof:
-  sorry
+  We discuss depending on whether a = 2 or a = -3
+  Assume ha : a = 2
+  Calc
+    a^2 + a = 2^2 + 2 since a = 2
+    _ = 6 by computation
+  Assume ha : a = -3
+  Calc
+    a^2 + a = (-3)^2 + (-3) since a = -3
+    _ = 6 by computation
 QED
 
 /-
@@ -147,11 +156,22 @@ Exercise "05.3 A disjunction proven after a proof by cases."
   Assume:
   Conclusion: x^2 = y^2 ⇒ x = y ∨ x = -y
 Proof:
-  sorry
+  Assume hxy: x^2 = y^2
+  Fact H: (x+y)*(x-y)=0 by
+    Calc
+      (x+y)*(x-y)=x^2-y^2 by computation
+      _ = 0 since x^2=y^2
+  We discuss depending on whether x+y=0 or x-y=0
+  Assume hplus: x+y=0
+  Let's prove that x=-y
+  Since x+y=0 we conclude that x=-y
+  Assume hminus: x-y=0
+  Let's prove that x=y
+  Since x-y=0 we conclude that x=y
 QED
 
 /-
-The following exercise uses the notions of parity and imparity for integers.
+The following exercise uses the notions of even and odd for integers.
 
 By definition, a relative integer `n` is even if `∃ k, n = 2*k`.
 By definition, a relative integer `n` is odd if `∃ k, n = 2*k + 1`.
@@ -161,12 +181,26 @@ It may therefore be useful to review the existential quantifier file.
 We could use that the disjunction database contains the statement:
 `∀ n, n is even v n is odd`.
 -/
-Exercise-lemma mul_succ_pair "05.4 n(n+1) is always even"
+Exercise-lemma mul_succ_pair "05.4 n*[n+1] is always even"
   Given: (n : ℤ)
   Assume:
   Conclusion: n*(n+1) is even
 Proof:
-  sorry
+  We discuss depending on whether n is even or n is odd
+  Assume he: n is even
+  Since n is even we get k such that hk: n = 2*k
+  Let's prove that ∃ m, n*(n+1) = 2*m
+  Let's prove that k*(2*k+1) works
+  Calc
+    n*(n+1) = (2*k)*(2*k+1) since n = 2*k
+    _ = 2*(k*(2*k+1)) by computation
+  Assume he: n is odd
+  Since n is odd we get k such that hk: n = 2*k+1
+  Let's prove that ∃ m, n*(n+1) = 2*m
+  Let's prove that (k+1)*(2*k+1) works
+  Calc
+    n*(n+1) = (2*k+1)*((2*k+1)+1) since n = 2*k+1
+    _ = 2*((k+1)*(2*k+1)) by computation
 QED
 
 /-
@@ -187,7 +221,25 @@ Exercise "05.5 An integer is even if and only if its square is even."
   Assume:
   Conclusion: n is even ⇔ n^2 is even
 Proof:
-  sorry
+  Let's first prove that n is even ⇒ n^2 is even
+  Assume he: n is even
+  Since n is even we get k such that hk: n = 2*k
+  Let's prove that ∃ m, n^2=2*m
+  Let's prove that 2*k^2 works
+  Calc
+    n^2 = (2*k)^2 since n = 2*k
+    _ = 2*(2*k^2) by computation
+  Let's now prove that n^2 is even ⇒ n is even
+  Assume he2: n^2 is even
+  Since n^2 is even we get m such that hm: n^2 = 2*m
+  Since n*(n+1) is even we get k such that hkn: n*(n+1)=2*k
+  Let's prove that ∃ l, n=2*l
+  Let's prove that k-m works
+  Calc
+    n = n*(n+1) - n^2 by computation
+    _ = 2*k - n^2 since n*(n+1)=2*k
+    _ = 2*k - 2*m since n^2 = 2*m
+    _ = 2*(k-m) by computation
 QED
 
 /-
@@ -202,7 +254,26 @@ Exercise "05.6 A characterization of non-decreasing functions."
   Assume:
   Conclusion: f is non-decreasing ⇔ (∀ x y, x < y ⇒ f x ≤ f y)
 Proof:
-  sorry
+  Let's first prove that f is non-decreasing ⇒ ∀ x y, x < y ⇒ f x ≤ f y
+  Assume hnd: f is non-decreasing
+  Fix x : ℝ
+  Fix y : ℝ
+  Assume hxy: x < y
+  Since x < y we get hle: x ≤ y
+  Since f is non-decreasing and x ≤ y we get hf: f x ≤ f y
+  We conclude by hf
+  Let's now prove that (∀ x y, x < y ⇒ f x ≤ f y) ⇒ f is non-decreasing
+  Assume hleq: ∀ x y, x < y ⇒ f x ≤ f y
+  Fix a : ℝ
+  Fix b : ℝ
+  Assume hab: a ≤ b
+  We discuss depending on whether a = b or a < b
+  Assume heq: a = b
+  Let's prove that f a ≤ f b
+  Since a = b we get hf: f a = f b
+  We conclude by hf
+  Assume hlt: a < b
+  Let's prove that f a ≤ f b
+  Since a < b and (∀ x y, x < y ⇒ f x ≤ f y) we get hf: f a ≤ f b
+  We conclude by hf
 QED
-
-

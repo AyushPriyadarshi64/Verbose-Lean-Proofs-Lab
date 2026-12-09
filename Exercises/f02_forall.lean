@@ -28,7 +28,9 @@ Exercise "02.1 The function that maps `x` to `x³` is odd."
   Assume:
   Conclusion: (fct x ↦ x^3) is odd
 Proof:
-  sorry
+  Fix x : ℝ
+  Let's prove that (-x)^3 = - (x^3)
+  We compute
 QED
 
 /-
@@ -60,7 +62,7 @@ Exercise "02.2 Specializing a parity assumption to create an intermediate fact."
   Assume: (hf : f is odd)
   Conclusion: f (-3) = -f 3
 Proof:
-  sorry
+  Since f is odd we conclude that f (-3) = -f 3
 QED
 
 /-
@@ -98,7 +100,7 @@ In the previous proof, the line starting with “Let's prove that” is
 purely psychological; Lean doesn't need it at all.
 
 Finally, Lean doesn't really need to be told which real to apply the parity
-assumptions to, he just needs to look in the equality to justify, so the
+assumptions to, it just needs to look in the equality to justify, so the
 specialization lines are unnecessary.
 
 So you can also use the version below.
@@ -122,14 +124,36 @@ Exercise "02.3 Precomposing by an even function leads to an even function."
   Assume: (hf : f is even)
   Conclusion: (g ∘ f) is even
 Proof:
-  sorry
+  Let's prove that ∀ x, (g ∘ f) (-x) = (g ∘ f) x
+  Fix x₀ : ℝ
+  Since f is even we get hf₀ : f (-x₀) = f x₀
+  Calc
+    (g ∘ f) (-x₀) = g (f (-x₀)) by computation
+    _             = g (f x₀)    since f (-x₀) = f x₀
+    _             = (g ∘ f) x₀  by computation
 QED
 
 Exercise "02.4 Any composition of odd functions is odd."
   Given: (f g : ℝ → ℝ)
   Assume: (hf : f is odd) (hg : g is odd)
   Conclusion: (g ∘ f) is odd
-Proof:
-  sorry
-QED
 
+-- Proof:
+--   Let's prove that ∀ x, (g ∘ f) (-x) = - (g ∘ f) x
+--   Fix x₀ : ℝ
+--   Calc
+--     (g ∘ f) (-x₀) = g (f (-x₀)) by computation
+--     _             = g (- (f x₀))    since f is odd
+--     _             = - (g (f x₀))    since g is odd
+-- QED
+
+Proof:
+  Let's prove that ∀ x, (g ∘ f) (-x) = - (g ∘ f) x
+  Fix x₀ : ℝ
+  Since f is odd we get hf₀ : f (-x₀) = - f x₀
+  Since g is odd we get hg₀ : g (- (f x₀)) = - g (f x₀)
+  Calc
+    (g ∘ f) (-x₀) = g (f (-x₀)) by computation
+    _             = g (- (f x₀))    since f (-x₀) = - f x₀
+    _             = - (g (f x₀))    since g (- (f x₀)) = - g (f x₀)
+QED

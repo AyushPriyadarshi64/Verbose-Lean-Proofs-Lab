@@ -90,7 +90,7 @@ Exercise "04.1 Using an implication"
   Assume: (h : x ≠ 0)
   Conclusion: |x| > 0
 Proof:
-  sorry
+  Since x ≠ 0 ⇒ |x| > 0 and x ≠ 0 we conclude that |x| > 0
 QED
 
 /-
@@ -136,7 +136,8 @@ Exercise "04.2 Chaining implications, using your favorite style."
   Assume: (ha : a ≠ 0)
   Conclusion: |a|^2 > 0
 Proof:
-  sorry
+  Since a ≠ 0 ⇒ |a| > 0 and a ≠ 0 we get ha': |a| > 0
+  Since |a| > 0 ⇒ |a|^2 > 0 and |a| > 0 we conclude that |a|^2 > 0
 QED
 
 /-
@@ -150,7 +151,8 @@ Exercise "04.3 Chaining implications, in the other style"
   Assume: (ha : a ≠ 0)
   Conclusion: |a|^2 > 0
 Proof:
-  sorry
+  Since |a| > 0 ⇒ |a|^2 > 0 it suffices to prove that |a| > 0
+  Since a ≠ 0 ⇒ |a| > 0 and a ≠ 0 we conclude that |a| > 0
 QED
 
 /-
@@ -235,7 +237,9 @@ Exercise "04.4 Proving an implication"
   Assume:
   Conclusion: a > 0 ⇒ (a^2)^2 > 0
 Proof:
-  sorry
+  Assume ha : a > 0
+  Since a > 0 we get ha': a^2 > 0
+  Since a^2 > 0 we conclude that (a^2)^2 > 0
 QED
 
 
@@ -255,7 +259,7 @@ Such nesting is a little cumbersome to read, so we can abbreviate it to
 `f is non-increasing` means `∀ x₁ x₂, x₁ ≤ x₂ ⇒ f x₁ ≥ f x₂`.
 -/
 
-Example "A composition of non-increasing functions is non-decreasing"
+Example "A composition of non-decreasing functions is non-decreasing"
   Given: (f g : ℝ → ℝ)
   Assume: (hf : f is non-decreasing) (hg : g is non-decreasing)
   Conclusion: (g ∘ f) is non-decreasing
@@ -268,7 +272,7 @@ Proof:
 QED
 
 
-Example "A composition of non-increasing functions is non-decreasing.
+Example "A composition of non-decreasing functions is non-decreasing.
          Variation with backward reasonning."
   Given: (f g : ℝ → ℝ)
   Assume: (hf : f is non-decreasing) (hg : g is non-decreasing)
@@ -287,8 +291,14 @@ Exercise "04.5 The composition of a non-decreasing and a non-increasing function
   Assume: (hf : f is non-decreasing) (hg : g is non-increasing)
   Conclusion: (g ∘ f) is non-increasing
 Proof:
-  sorry
+  Fix x₁ x₂
+  Assume hx : x₁ ≤ x₂
+  Let's prove that (g ∘ f) x₁ ≥ (g ∘ f) x₂
+  Since g is non-increasing it suffices to prove that f x₁ ≤ f x₂
+  Since f is non-decreasing and x₁ ≤ x₂ we conclude that f x₁ ≤ f x₂
 QED
+
+-- Curious why(if?) we needed to prove/rewrite (g ∘ f) x = g (f x) is the previous labs..
 
 /-
 For the following exercises, recall that a function `f` is injective if, for
@@ -300,7 +310,16 @@ Exercise "04.6 A composition of injective functions is injective."
   Assume: (hf : f is injective) (hg : g is injective)
   Conclusion: g ∘ f is injective
 Proof:
-  sorry
+  Fix x₁ : ℝ
+  Fix x₂ : ℝ
+  Assume hgf : (g ∘ f) x₁ = (g ∘ f) x₂
+  Let's prove that x₁ = x₂
+  Since f is injective it suffices to prove that f x₁ = f x₂
+  Since g is injective it suffices to prove that g (f x₁) = g (f x₂)
+  Calc
+    g (f x₁) = (g ∘ f) x₁ by computation
+    _        = (g ∘ f) x₂    since (g ∘ f) x₁ = (g ∘ f) x₂
+    _        = g (f x₂)      by computation
 QED
 
 Exercise "04.7 If a composition is injective then the first applied function is
@@ -309,7 +328,16 @@ Exercise "04.7 If a composition is injective then the first applied function is
   Assume:
   Conclusion: g ∘ f is injective ⇒ f is injective
 Proof:
-  sorry
+  Assume hgf : g ∘ f is injective
+  Fix x₁ : ℝ
+  Fix x₂ : ℝ
+  Assume hf : f x₁ = f x₂
+  Let's prove that x₁ = x₂
+  Since g ∘ f is injective it suffices to prove that (g ∘ f) x₁ = (g ∘ f) x₂
+  Calc
+    (g ∘ f) x₁ = g (f x₁) by computation
+    _         = g (f x₂)    since f x₁ = f x₂
+    _         = (g ∘ f) x₂  by computation
 QED
 
 /-
@@ -345,7 +373,8 @@ Exercise "04.8 Using one of the implications from an equivalence"
   Assume: (h : P ⇔ R) (h' : R)
   Conclusion: P
 Proof:
-  sorry
+  Since P ⇔ R we get H : R ⇒ P
+  Since R ⇒ P and R we conclude that P
 QED
 
 Exercise "04.9 Using one of the implications from an equivalence. A more complex case."
@@ -353,7 +382,11 @@ Exercise "04.9 Using one of the implications from an equivalence. A more complex
   Assume: (hPR : P ⇔ R) (hQRS : (Q ⇒ R) ⇒ S)
   Conclusion: (Q ⇒ P) ⇒ S
 Proof:
-  sorry
+  Assume hQP : Q ⇒ P
+  Let's prove that S
+  Since P ⇔ R we get H : (Q ⇒ P) ⇒ (Q ⇒ R)
+  Since (Q ⇒ P) ⇒ (Q ⇒ R) and Q ⇒ P we get hQR : Q ⇒ R
+  Since (Q ⇒ R) ⇒ S and Q ⇒ R we conclude that S
 QED
 
 /-
@@ -380,7 +413,21 @@ Exercise "04.10 Numbers divided by zero."
   Assume:
   Conclusion: 0 ∣ a ⇔ a = 0
 Proof:
-  sorry
+  Let's first prove that 0 ∣ a ⇒ a = 0
+  Assume h1: 0 ∣ a
+  Let's prove that a = 0
+  Since 0 ∣ a we get k such that hk: a = 0*k
+  Calc
+    a = 0*k   since a = 0*k
+    _ = 0     by computation
+  Let's now prove that  a = 0 ⇒ 0 ∣ a
+  Assume h2: a = 0
+  Let's prove that 0 ∣ a
+  Let's prove that ∃ m, a = 0 * m
+  Let's prove that 1 works
+  Calc
+    a = 0     since a = 0
+    _ = 0*1   by computation
 QED
 
 /-
@@ -424,7 +471,7 @@ Exercise "04.11 Rewriting a statement to change the goal before concluding."
   Assume: (h : P ⇔ R) (h' : P)
   Conclusion: R
 Proof:
-  sorry
+  Since P and P ⇔ R we conclude that R
 QED
 
 /-
@@ -441,4 +488,3 @@ Proof:
     ((Q ⇒ R) ⇒ S) ⇔ ((Q ⇒ P) ⇒ S) since P ⇔ R
     _             ⇔ ((Q ⇒ P) ⇒ T) since S ⇔ T
 QED
-
